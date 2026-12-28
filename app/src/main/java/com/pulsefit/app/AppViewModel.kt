@@ -64,6 +64,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun elapsed() =
         ((banked + if (_timer.value.running) SystemClock.elapsedRealtime() - startedAt else 0L) / 1000).toInt()
 
+    // Sets ticked in the current workout, by exercise name.
+    private val _sets = MutableStateFlow<Map<String, Int>>(emptyMap())
+    val sets: StateFlow<Map<String, Int>> = _sets
+    fun setDone(exercise: String, count: Int) { _sets.value = _sets.value + (exercise to count) }
+
     fun startPause() {
         if (_timer.value.running) {
             banked += SystemClock.elapsedRealtime() - startedAt
@@ -79,6 +84,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (seconds == 0) return
         banked = 0
         _timer.value = Timer()
+        _sets.value = emptyMap()
         viewModelScope.launch { dao.addWorkout(WorkoutLog(date = LocalDate.now().toString(), category = category, seconds = seconds)) }
     }
 

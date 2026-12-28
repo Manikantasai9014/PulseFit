@@ -10,7 +10,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.graphics.Color
 
 val Lime = Color(0xFFB6FF3B)
-private val Navy = Color(0xFF070B16)
+private val Navy = Color(0xFF0E0F14)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -21,8 +21,8 @@ class MainActivity : ComponentActivity() {
             MaterialTheme(
                 colorScheme = darkColorScheme(
                     primary = Lime, onPrimary = Navy, background = Navy, surface = Navy,
-                    surfaceVariant = Color(0xFF141C31), surfaceContainerHighest = Color(0xFF141C31),
-                    secondaryContainer = Color(0xFF2C3F17),
+                    surfaceVariant = Color(0xFF1B1D25), surfaceContainerHighest = Color(0xFF1B1D25),
+                    secondaryContainer = Color(0xFF2C3F17), surfaceContainer = Color(0xFF15161D),
                 )
             ) { App() }
         }

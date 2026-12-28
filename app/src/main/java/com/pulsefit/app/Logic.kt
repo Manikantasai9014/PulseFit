@@ -46,3 +46,15 @@ fun coachTips(state: UiState): List<String> {
     if (open > 0) tips += "$open habit(s) still open today."
     return tips
 }
+
+/** Muscle groups that a logged workout category works. */
+fun musclesFor(category: String): Set<String> = when (category) {
+    "Full Body" -> setOf("Chest", "Legs", "Abs", "Shoulders")
+    "HIIT" -> setOf("Legs", "Abs")
+    "Core" -> setOf("Abs")
+    "Yoga" -> setOf("Legs", "Back", "Shoulders")
+    else -> setOf(category)
+}
+
+/** Rough estimate at moderate effort (5 MET). */
+fun calories(seconds: Int, kg: Double): Int = (5 * 3.5 * kg / 200 * seconds / 60).toInt()
